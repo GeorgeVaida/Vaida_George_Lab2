@@ -47,15 +47,14 @@ namespace Vaida_George_Lab2.Pages.Books
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
+       
         public async Task<IActionResult> OnPostAsync(int? id, string[] selectedCategories)
         {
             if (id == null)
             {
                 return NotFound();
             }
-            //se va include Author conform cu sarcina de la lab 2
+            
             var bookToUpdate = await _context.Book
             .Include(i => i.Publisher)
             .Include(i => i.BookCategories)
@@ -65,7 +64,7 @@ namespace Vaida_George_Lab2.Pages.Books
             {
                 return NotFound();
             }
-            //se va modifica AuthorID conform cu sarcina de la lab 2
+            
             if (await TryUpdateModelAsync<Book>(
             bookToUpdate,
             "Book",
@@ -76,8 +75,7 @@ namespace Vaida_George_Lab2.Pages.Books
                 await _context.SaveChangesAsync();
                 return RedirectToPage("./Index");
             }
-            //Apelam UpdateBookCategories pentru a aplica informatiile din checkboxuri la entitatea Books care
-            //este editata
+            
             UpdateBookCategories(_context, selectedCategories, bookToUpdate);
             PopulateAssignedCategoryData(_context, bookToUpdate);
             return Page();
